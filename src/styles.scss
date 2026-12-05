@@ -629,6 +629,44 @@ a {
     font-size: 2.5rem;
     line-height: 1;
     color: var(--altitude);
+    transform-origin: 50% 80%;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  // Hover: the icon hops up, wiggles and grows a little
+  li {
+    cursor: default;
+    &:hover i {
+      animation: tool-hop 0.6s cubic-bezier(0.3, 0.7, 0.4, 1) both;
+    }
+    &:hover i:not(.colored) {
+      color: var(--ember);
+    }
+  }
+}
+
+@keyframes tool-hop {
+  0% {
+    transform: translateY(0) rotate(0) scale(1);
+  }
+  30% {
+    transform: translateY(-10px) rotate(-8deg) scale(1.15);
+  }
+  55% {
+    transform: translateY(-6px) rotate(7deg) scale(1.15);
+  }
+  75% {
+    transform: translateY(-8px) rotate(-3deg) scale(1.15);
+  }
+  100% {
+    transform: translateY(-6px) rotate(0) scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tools__grid li:hover i {
+    animation: none;
+    transform: scale(1.1);
   }
 }
 
