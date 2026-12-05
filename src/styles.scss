@@ -2,19 +2,19 @@
 // Tokens
 // ------------------------------------------------------------
 :root {
-  // Warm "launch at dusk" palette, built from the original site's
-  // amber (#FBB741) and flame orange (#E25822)
-  --stratosphere: #2b1a1f; // dusk: deep warm plum-brown, hero + consulting
+  // Dark blue sky up top, creamy grey-white below, with the original
+  // site's amber (#FBB741) and flame orange (#E25822) as accents
+  --stratosphere: #14213d; // dark blue: hero, consulting, footer
   --altitude: #a3461f;     // rust: org names, subheads on light
-  --paper: #fbf4ec;        // warm sand page background
-  --surface: #fffaf4;      // lighter sand for the projects band
-  --steel: #7a645a;        // warm stone, secondary text
-  --ink: #2b1a1f;          // primary text on light
+  --paper: #f4f2ed;        // creamy grey-white page background
+  --surface: #faf8f4;      // lighter cream for the projects band
+  --steel: #66645f;        // warm grey, secondary text
+  --ink: #14213d;          // primary text on light
   --safety: #fbb741;       // amber, the main accent
   --ember: #e25822;        // flame orange, the second accent
-  --rule: #ecdccb;
-  --on-dark: #f2dfd2;      // body text on dusk
-  --on-dark-muted: #c9a898;
+  --rule: #e0dbd1;
+  --on-dark: #d9e1ee;      // body text on dark blue
+  --on-dark-muted: #9fb0c8;
 
   --font: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
   --wide: 125;   // expanded width for display type
@@ -218,7 +218,7 @@ a {
 // ------------------------------------------------------------
 .hero {
   position: relative;
-  background: linear-gradient(180deg, #1c1115 0%, var(--stratosphere) 50%, #5a2620 100%);
+  background: linear-gradient(180deg, #0b1426 0%, var(--stratosphere) 50%, #1d3461 100%);
   color: #fff;
   padding: clamp(7rem, 14vw, 10rem) 0 clamp(4rem, 8vw, 6rem);
   overflow: hidden;
@@ -270,7 +270,7 @@ a {
   }
 
   &__grid line {
-    stroke: #7a3b30;
+    stroke: #34507a;
     stroke-width: 1;
     stroke-dasharray: 2 6;
     opacity: 0.7;
@@ -710,10 +710,10 @@ a {
 
     li {
       padding: 0.85rem 0;
-      border-top: 1px solid rgba(201, 168, 152, 0.25);
+      border-top: 1px solid rgba(159, 176, 200, 0.25);
       font-size: 1.1rem;
       &:last-child {
-        border-bottom: 1px solid rgba(201, 168, 152, 0.25);
+        border-bottom: 1px solid rgba(159, 176, 200, 0.25);
       }
     }
   }
@@ -721,7 +721,7 @@ a {
 
 // Footer
 .footer {
-  background: #1c1115;
+  background: #0b1426;
   color: var(--on-dark-muted);
   font-size: 0.95rem;
 
