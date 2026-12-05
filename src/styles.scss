@@ -297,9 +297,6 @@ a {
     &--now {
       fill: var(--safety);
     }
-    &--next {
-      stroke-dasharray: 3 4;
-    }
   }
 
   &__stops {
@@ -340,7 +337,7 @@ a {
   }
 
   // The last stop sits near the top-right edge; put its label to the left
-  &--next {
+  &--end {
     transform: translate(-100%, -50%) translateX(-18px);
     align-items: flex-end;
     text-align: right;
