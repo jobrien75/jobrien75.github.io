@@ -25,6 +25,7 @@ jobs:
           cache: 'npm'
       - run: npm ci                     # if no package-lock.json, change to: npm install
       - run: npx parcel build src/index.html --dist-dir dist --public-url ./
+      - run: cp -r public/. dist/          # static pages copied as is (Solar System Explorer)
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
