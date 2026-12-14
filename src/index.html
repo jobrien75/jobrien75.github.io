@@ -179,70 +179,78 @@
         <div class="wrap">
           <h2 class="section__title">Projects</h2>
 
-          <article class="project project--feature">
-            <img class="project__img" src="assets/pioneer.webp" alt="Pioneer logo" width="800" height="800" loading="lazy" />
-            <div class="project__body">
-              <h3 class="project__title">Pioneer</h3>
-              <p class="project__sub">Power plant performance reporting at Siemens Energy</p>
-              <ul class="bullets">
-                <li>Pick a plant and a date range, and Pioneer pulls real-time sensor data and compares what the plant actually produced against what its digital twin predicted.</li>
-                <li>Generates color-coded deviation reports, turning hours of manual spreadsheet analysis per site into one click.</li>
-                <li>Used by engineers across more than 100 power plants worldwide.</li>
-                <li>I built the deviation-from-expected calculations, monthly trend analysis for gas and steam turbines, long- and short-period change detection, and the charts engineers use to spot a problem at a glance.</li>
-                <li>An earlier version replaced a SharePoint and email workflow for setting up plant signals.</li>
-              </ul>
-              <p class="project__stack">Python, Seeq and Seeq Data Lab, pandas, time-series analytics; earlier web version in React, Node/Express, and SQL</p>
+          <div class="projects__group">
+            <h3 class="projects__heading">Career</h3>
+
+            <article class="project project--feature">
+              <img class="project__img" src="assets/pioneer.webp" alt="Pioneer logo" width="800" height="800" loading="lazy" />
+              <div class="project__body">
+                <h4 class="project__title">Pioneer</h4>
+                <p class="project__sub">Power plant performance reporting at Siemens Energy</p>
+                <ul class="bullets">
+                  <li>Pick a plant and a date range, and Pioneer pulls real-time sensor data and compares what the plant actually produced against what its digital twin predicted.</li>
+                  <li>Generates color-coded deviation reports, turning hours of manual spreadsheet analysis per site into one click.</li>
+                  <li>Used by engineers across more than 100 power plants worldwide.</li>
+                  <li>I built the deviation-from-expected calculations, monthly trend analysis for gas and steam turbines, long- and short-period change detection, and the charts engineers use to spot a problem at a glance.</li>
+                  <li>An earlier version replaced a SharePoint and email workflow for setting up plant signals.</li>
+                </ul>
+                <p class="project__stack">Python, Seeq and Seeq Data Lab, pandas, time-series analytics; earlier web version in React, Node/Express, and SQL</p>
+              </div>
+            </article>
+
+            <div class="project-pair">
+              <article class="project">
+                <img class="project__img" src="assets/orion.webp" alt="Orion logo" width="800" height="800" loading="lazy" />
+                <div class="project__body">
+                  <h4 class="project__title">Orion</h4>
+                  <p class="project__sub">Lab management system at Bosch</p>
+                  <ul class="bullets">
+                    <li>Replaced paper and manual Excel entry for fuel-injector quality control and teardown analysis.</li>
+                    <li>Guided, step-by-step workflows let engineers assign tasks and enter data faster.</li>
+                    <li>Generates Excel reports automatically from a secure database.</li>
+                  </ul>
+                  <p class="project__stack">React, Node.js/Express, PostgreSQL, OAuth 2.0 SSO</p>
+                </div>
+              </article>
+
+              <article class="project">
+                <img class="project__img" src="assets/moodreads.webp" alt="Moodreads logo" width="800" height="800" loading="lazy" />
+                <div class="project__body">
+                  <h4 class="project__title">Moodreads</h4>
+                  <p class="project__sub">A soundtrack for whatever you're reading</p>
+                  <ul class="bullets">
+                    <li>Maps each chapter's tone, whether quiet, suspenseful, or triumphant, to curated music.</li>
+                    <li>Adjusts as you read, so the audio matches the scene.</li>
+                  </ul>
+                  <p class="project__stack">React and Vite, TypeScript, Node/Express, SQL, Jest</p>
+                  <a class="text-link" href="https://github.com/jobrien75/Moodreads" target="_blank" rel="noreferrer">View the source on GitHub</a>
+                </div>
+              </article>
             </div>
-          </article>
-
-          <div class="project-pair">
-            <article class="project">
-              <img class="project__img" src="assets/orion.webp" alt="Orion logo" width="800" height="800" loading="lazy" />
-              <div class="project__body">
-                <h3 class="project__title">Orion</h3>
-                <p class="project__sub">Lab management system at Bosch</p>
-                <ul class="bullets">
-                  <li>Replaced paper and manual Excel entry for fuel-injector quality control and teardown analysis.</li>
-                  <li>Guided, step-by-step workflows let engineers assign tasks and enter data faster.</li>
-                  <li>Generates Excel reports automatically from a secure database.</li>
-                </ul>
-                <p class="project__stack">React, Node.js/Express, PostgreSQL, OAuth 2.0 SSO</p>
-              </div>
-            </article>
-
-            <article class="project">
-              <img class="project__img" src="assets/moodreads.webp" alt="Moodreads logo" width="800" height="800" loading="lazy" />
-              <div class="project__body">
-                <h3 class="project__title">Moodreads</h3>
-                <p class="project__sub">A soundtrack for whatever you're reading</p>
-                <ul class="bullets">
-                  <li>Maps each chapter's tone, whether quiet, suspenseful, or triumphant, to curated music.</li>
-                  <li>Adjusts as you read, so the audio matches the scene.</li>
-                </ul>
-                <p class="project__stack">React and Vite, TypeScript, Node/Express, SQL, Jest</p>
-                <a class="text-link" href="https://github.com/jobrien75/Moodreads" target="_blank" rel="noreferrer">View the source on GitHub</a>
-              </div>
-            </article>
           </div>
 
-          <div class="project-pair">
-            <article class="project">
-              <a class="project__img-link" href="solar-system/" target="_blank" rel="noopener" aria-label="Open the Solar System Explorer">
-                <img class="project__img" src="assets/solar-system.webp" alt="Solar System Explorer logo" width="800" height="800" loading="lazy" />
-              </a>
-              <div class="project__body">
-                <h3 class="project__title">Solar System Explorer</h3>
-                <p class="project__sub">An interactive 3D solar system in the browser</p>
-                <ul class="bullets">
-                  <li>Orbit, zoom, and click into the Sun, the planets, and their major moons, mapped with real surface imagery.</li>
-                  <li>Shows active spacecraft, past missions, about 17,000 satellites around Earth, and pins for landers and rovers.</li>
-                  <li>A timeline plays how the solar system formed, and a star generator invents new systems from a shareable seed.</li>
-                  <li>Tools for tonight's sky, space station passes, upcoming eclipses, and the distance and light time between any two worlds.</li>
-                </ul>
-                <p class="project__stack">JavaScript, three.js and WebGL, CelesTrak and NASA JPL Horizons data</p>
-                <a class="btn btn--solid project__cta" href="solar-system/" target="_blank" rel="noopener">Open the explorer</a>
-              </div>
-            </article>
+          <div class="projects__group">
+            <h3 class="projects__heading">Personal</h3>
+
+            <div class="project-pair">
+              <article class="project">
+                <a class="project__img-link" href="solar-system/" target="_blank" rel="noopener" aria-label="Open the Solar System Explorer">
+                  <img class="project__img" src="assets/solar-system.webp" alt="Solar System Explorer logo" width="800" height="800" loading="lazy" />
+                </a>
+                <div class="project__body">
+                  <h4 class="project__title">Solar System Explorer</h4>
+                  <p class="project__sub">An interactive 3D solar system in the browser</p>
+                  <ul class="bullets">
+                    <li>Orbit, zoom, and click into the Sun, the planets, and their major moons, mapped with real surface imagery.</li>
+                    <li>Shows active spacecraft, past missions, about 17,000 satellites around Earth, and pins for landers and rovers.</li>
+                    <li>A timeline plays how the solar system formed, and a star generator invents new systems from a shareable seed.</li>
+                    <li>Tools for tonight's sky, space station passes, upcoming eclipses, and the distance and light time between any two worlds.</li>
+                  </ul>
+                  <p class="project__stack">JavaScript, three.js and WebGL, CelesTrak and NASA JPL Horizons data</p>
+                  <a class="btn btn--solid project__cta" href="solar-system/" target="_blank" rel="noopener">Open the explorer</a>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
