@@ -119,7 +119,7 @@ h1{margin:0;font-size:15px;font-weight:600;letter-spacing:.28em}
 #more:hover{color:var(--ink)}
 #xtra[hidden]{display:none}
 #xtra .kv{margin-top:6px}
-#xp{width:340px;max-height:calc(100% - 100px);overflow:auto}
+#xp{width:340px;max-height:calc(100% - 100px);overflow:auto} #help{max-height:calc(100% - 100px);overflow:auto} #help.cr{width:340px} #hpCred h3{margin:14px 0 6px} #hpCred h3:first-child{margin-top:4px} #hpCred li{font-size:12.5px;line-height:1.4} #hpCred b{font-weight:500} #hpCred a{color:inherit;text-underline-offset:2px} #hpCred .cred{margin-top:12px}
 .seg{display:flex;gap:2px;margin:10px 0 8px;padding:3px;border-radius:10px;background:rgba(255,255,255,.06)}
 .seg button{flex:1;height:30px;border-radius:8px;font-size:12.5px;color:var(--mut)}
 .seg button[aria-selected=true]{background:rgba(255,255,255,.14);color:var(--ink);font-weight:500}
@@ -137,7 +137,7 @@ h1{margin:0;font-size:15px;font-weight:600;letter-spacing:.28em}
 #rul{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(16px,env(safe-area-inset-top)) + 64px);width:min(320px,calc(100vw - 20px));padding:12px 14px;z-index:6}
 #rul[hidden]{display:none}
 #rul p{margin:0 0 6px;font-size:13px}
-@media (max-width:700px){#xp{width:auto;max-height:calc(100% - 150px)}#rul{top:calc(max(16px,env(safe-area-inset-top)) + 52px)}}
+@media (max-width:700px){#xp,#help.cr{width:auto;max-height:calc(100% - 150px)}#rul{top:calc(max(16px,env(safe-area-inset-top)) + 52px)}}
 .cred{margin:10px 0 0;font-size:11.5px;color:var(--mut);line-height:1.4}
 .mo{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .mo button{height:30px;padding:0 10px;border-radius:15px;border:1px solid var(--line);font-size:12.5px;display:inline-flex;align-items:center;gap:6px}
@@ -225,7 +225,7 @@ h1{font-size:13px;letter-spacing:.22em}
 <button class="ib" id="tView" aria-expanded="false" aria-controls="view" title="View options" aria-label="View options"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle class="f" cx="12" cy="12" r="3"/></svg></button>
 <button class="ib" id="tFull" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>
-<div class="glass pop" id="help" hidden><h3>Getting around</h3><ul><li>Drag to look around the world in view.</li><li>Scroll or pinch to zoom in close.</li><li>Pick a world from the list, or tap it in space.</li><li>Pulsing gold dots are spacecraft (grey rings are past missions); open Spacecraft and landings in the toolbar to filter them. Pins on a globe mark landers and rovers.</li><li>The Timeline tab plays how the solar system formed, from a cold cloud of gas to the planets today. Press play or drag the slider, pick a chapter, or tap a world to see how it formed.</li><li>The Star generator tab invents a new star system. The same seed always gives the same system, so you can share it.</li><li>Explore, the sparkle button in the toolbar, shows what’s up in tonight’s sky and when the space station passes over, lists coming eclipses you can jump to, measures the distance and light time between any two worlds, and can show Earth and the Moon at their true size and distance.</li><li>Rewind and fast forward change the speed of time; NOW returns to the present.</li><li>Keys: Space pauses, [ and ] change speed, 0 to 8 jump to the Sun and planets, M to the Moon, Esc shows the whole system.</li></ul></div>
+<div class="glass pop" id="help" hidden><h3>Help</h3><div class="seg" role="tablist" aria-label="Help"><button role="tab" data-hp="use" aria-selected="true" aria-controls="hpUse">Getting around</button><button role="tab" data-hp="cred" aria-selected="false" aria-controls="hpCred">Credits</button></div><div id="hpUse" role="tabpanel"><ul><li>Drag to look around the world in view.</li><li>Scroll or pinch to zoom in close.</li><li>Pick a world from the list, or tap it in space.</li><li>Pulsing gold dots are spacecraft (grey rings are past missions); open Spacecraft and landings in the toolbar to filter them. Pins on a globe mark landers and rovers.</li><li>The Timeline tab plays how the solar system formed, from a cold cloud of gas to the planets today. Press play or drag the slider, pick a chapter, or tap a world to see how it formed.</li><li>The Star generator tab invents a new star system. The same seed always gives the same system, so you can share it.</li><li>Explore, the sparkle button in the toolbar, shows what’s up in tonight’s sky and when the space station passes over, lists coming eclipses you can jump to, measures the distance and light time between any two worlds, and can show Earth and the Moon at their true size and distance.</li><li>Rewind and fast forward change the speed of time; NOW returns to the present.</li><li>Credits, the second tab here, lists where every map and piece of data comes from.</li><li>Keys: Space pauses, [ and ] change speed, 0 to 8 jump to the Sun and planets, M to the Moon, Esc shows the whole system.</li></ul></div><div id="hpCred" role="tabpanel" hidden></div></div>
 <div class="glass pop" id="view" hidden><h3>View</h3>
 <button class="opt" id="oOrb" role="switch" aria-checked="true">Orbit lines<span class="sw"></span></button>
 <button class="opt" id="oTrue" role="switch" aria-checked="false">True distances between planets<span class="sw"></span></button>
@@ -769,7 +769,29 @@ $('reset').onclick=()=>select(state.sel,state.site);$('tFoc').onclick=()=>select
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e.tm);e.tm=setTimeout(()=>e.classList.remove('show'),2600)}
 function closePops(){['help','view','mis','xp'].forEach(id=>{$(id).hidden=true});['tHelp','tView','tMis','tXp'].forEach(id=>$(id).setAttribute('aria-expanded','false'))}
 function pop(id,btn){const o=$(id).hidden;closePops();$(id).hidden=!o;$(btn).setAttribute('aria-expanded',o)}
-$('tHelp').onclick=()=>pop('help','tHelp');$('tMis').onclick=()=>pop('mis','tMis');$('tView').onclick=()=>pop('view','tView');
+$('tHelp').onclick=()=>pop('help','tHelp');
+// Help panel tabs, and the Credits tab listing every source
+function credHTML(){const li=(a,b)=>`<li><b>${a}</b>: ${b}</li>`;
+  const maps=Object.keys(MAPS).map(k=>li(byId[k].name,MAPS[k][1])).join('');
+  return '<h3>Data</h3><ul>'+
+   li('Planet and dwarf planet positions','NASA JPL orbital elements')+
+   li('Spacecraft paths','NASA JPL Horizons')+
+   li('Satellites around Earth and space station passes','CelesTrak orbital elements')+
+   li('Today’s clouds','NASA GIBS and Worldview, from the NOAA-20 and NOAA-21 weather satellites')+
+   li('Eclipses','NASA’s eclipse catalogue by Fred Espenak, NASA GSFC')+
+   li('Landing and rover sites','NASA and the mission agencies, via Wikipedia’s list of landings')+
+   '</ul><h3>Surface maps</h3><ul>'+maps+
+   li('Relief on rocky worlds','Generated for this explorer from the surface maps')+
+   li('Stars and the Milky Way','Drawn for this explorer')+
+   '</ul><h3>Code and type</h3><ul>'+
+   li('3D graphics','three.js r128 and its OrbitControls, by the three.js authors (MIT licence)')+
+   li('Typeface','Inter by Rasmus Andersson, from Google Fonts (SIL Open Font License)')+
+   '</ul><p class="cred">CC BY 4.0 is the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0</a> licence.</p>'}
+function hpTab(t){$('help').querySelectorAll('[data-hp]').forEach(b=>b.setAttribute('aria-selected',b.dataset.hp===t));
+  $('hpUse').hidden=t!=='use';$('hpCred').hidden=t!=='cred';$('help').classList.toggle('cr',t==='cred');
+  if(t==='cred'&&!$('hpCred').innerHTML)$('hpCred').innerHTML=credHTML();$('help').scrollTop=0}
+$('help').addEventListener('click',e=>{const b=e.target.closest('[data-hp]');if(b)hpTab(b.dataset.hp)});
+$('tMis').onclick=()=>pop('mis','tMis');$('tView').onclick=()=>pop('view','tView');
 $('tLbl').onclick=()=>{state.labels=!state.labels;$('tLbl').setAttribute('aria-pressed',state.labels)};
 const sw=(id,f)=>{$(id).onclick=()=>{const v=$(id).getAttribute('aria-checked')!=='true';$(id).setAttribute('aria-checked',v);f(v)}};
 sw('oOrb',v=>{state.orbits=v;B.forEach(b=>{if(b.orb)b.orb.visible=v&&W===B});G.forEach(b=>{if(b.orb)b.orb.visible=v&&(!b.parent||gopt.moons)})});
