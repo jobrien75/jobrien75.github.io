@@ -621,7 +621,15 @@ a {
 
 // Projects: Career and Personal groups
 .projects__heading {
+  display: inline-block;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--safety);
   margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-size: clamp(1.5rem, 2.8vw, 1.9rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" var(--wide);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
 }
 
 .projects__heading + .project-pair {
@@ -641,8 +649,7 @@ a {
   margin-top: clamp(2rem, 4vw, 2.75rem);
 }
 
-.tools__heading,
-.projects__heading {
+.tools__heading {
   display: inline-block;
   font-size: 1.15rem;
   font-weight: 700;
